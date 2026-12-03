@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chatpark · Kick için chat oyunları</title>
+<meta name="description" content="Chatpark: Kick yayıncıları için izleyicilerin chat'ten oynadığı oyunlar. Ücretsiz Windows uygulaması.">
+<meta property="og:title" content="Chatpark · Kick için chat oyunları">
+<meta property="og:description" content="İzleyicilerin chat'e yazarak oynadığı 14 oyun, kanal puanıyla ses panosu, coin ekonomisi. Ücretsiz Windows uygulaması.">
+<meta property="og:image" content="img/panel-kutuphane.webp">
+<link rel="icon" href="img/favicon.png">
+<style>
+@font-face { font-family: "Pixelify Sans"; font-weight: 700; font-display: swap; src: url(fonts/pixelify-sans-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+@font-face { font-family: "Pixelify Sans"; font-weight: 700; font-display: swap; src: url(fonts/pixelify-sans-latin-700-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+2000-206F; }
+@font-face { font-family: "Inter"; font-weight: 100 900; font-display: swap; src: url(fonts/inter-latin-ext-wght-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+@font-face { font-family: "Inter"; font-weight: 100 900; font-display: swap; src: url(fonts/inter-latin-wght-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+2000-206F; }
+:root {
+  --bg: #0b0d14; --panel: #131722; --panel2: #1a1f2d; --cizgi: #252b3b; --cizgi2: #323a4f;
+  --yazi: #eceff6; --yazi2: #c3c9d8; --soluk: #8790a6; --vurgu: #ffcc3d; --kick: #53fc18;
+  --marka: "Pixelify Sans", "Inter", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--yazi); font: 16px/1.6 "Inter", "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+img, video { display: block; max-width: 100%; }
+.kap { width: min(1160px, 100% - 40px); margin: 0 auto; }
+
+/* üst çubuk */
+.nav { position: sticky; top: 0; z-index: 10; background: rgba(11,13,20,.82); backdrop-filter: blur(12px); border-bottom: 1px solid var(--cizgi); }
+.nav .kap { display: flex; align-items: center; gap: 24px; height: 64px; }
+.logo { display: flex; align-items: center; gap: 10px; font: 700 22px var(--marka); text-decoration: none; }
+.logo img { width: 28px; height: 28px; image-rendering: pixelated; }
+.nav nav { display: flex; gap: 22px; margin-left: auto; font-size: 14.5px; color: var(--yazi2); }
+.nav nav a { text-decoration: none; } .nav nav a:hover { color: var(--yazi); }
+.dil { display: flex; background: var(--panel); border: 1px solid var(--cizgi); border-radius: 10px; padding: 3px; }
+.dil button { background: none; border: 0; color: var(--soluk); font: 700 12.5px inherit; font-family: inherit; padding: 5px 10px; border-radius: 7px; cursor: pointer; }
+.dil button.secili { background: var(--panel2); color: var(--yazi); }
+
+/* hero */
+.hero { padding: 72px 0 40px; position: relative; overflow: hidden; }
+.hero::before { content: ""; position: absolute; inset: -40% -10% auto; height: 120%; background: radial-gradient(closest-side, rgba(255,204,61,.12), transparent 70%), radial-gradient(closest-side at 80% 30%, rgba(83,252,24,.08), transparent 70%); pointer-events: none; }
+.hero .kap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: center; position: relative; }
+.rozet { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--kick); background: rgba(83,252,24,.08); border: 1px solid rgba(83,252,24,.3); padding: 5px 12px; border-radius: 30px; }
+.rozet i { width: 8px; height: 8px; border-radius: 50%; background: var(--kick); box-shadow: 0 0 10px var(--kick); }
+h1 { font: 700 clamp(40px, 6vw, 66px)/1.02 var(--marka); margin: 18px 0 18px; letter-spacing: .5px; }
+h1 span { color: var(--vurgu); }
+.alt { font-size: 18.5px; color: var(--yazi2); max-width: 520px; margin: 0 0 30px; }
+.indir { display: inline-flex; align-items: center; gap: 14px; background: var(--vurgu); color: #17130a; text-decoration: none; font-weight: 800; font-size: 17px; padding: 15px 26px; border-radius: 14px; box-shadow: 0 10px 34px rgba(255,204,61,.25); transition: transform .15s, box-shadow .15s; }
+.indir:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(255,204,61,.35); }
+.indir svg { width: 22px; height: 22px; }
+.indir small { display: block; font-size: 12px; font-weight: 650; opacity: .7; }
+.indir-not { font-size: 13px; color: var(--soluk); margin-top: 14px; }
+.ekran { border-radius: 18px; overflow: hidden; border: 1px solid var(--cizgi2); box-shadow: 0 30px 80px rgba(0,0,0,.55); background: #000; aspect-ratio: 900 / 588; }
+.ekran video { width: 100%; height: 100%; object-fit: cover; }
+
+/* bölümler */
+section.bolum { padding: 72px 0; }
+.bolum h2 { font: 700 clamp(28px, 4vw, 40px)/1.1 var(--marka); margin: 0 0 10px; }
+.bolum .ac { color: var(--soluk); margin: 0 0 36px; max-width: 640px; }
+.adimlar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.adim { background: var(--panel); border: 1px solid var(--cizgi); border-radius: 18px; padding: 24px; }
+.adim b.no { display: inline-flex; width: 36px; height: 36px; border-radius: 10px; background: rgba(255,204,61,.14); color: var(--vurgu); align-items: center; justify-content: center; font: 700 18px var(--marka); margin-bottom: 14px; }
+.adim h3 { margin: 0 0 6px; font-size: 18px; }
+.adim p { margin: 0; color: var(--yazi2); font-size: 15px; }
+code { font: 600 13.5px ui-monospace, Consolas, monospace; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1); padding: 1px 6px; border-radius: 6px; color: #ffe08a; }
+
+.oyunlar { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+.oyun { background: var(--panel); border: 1px solid var(--cizgi); border-radius: 16px; overflow: hidden; transition: transform .15s, border-color .15s; }
+.oyun:hover { transform: translateY(-3px); border-color: var(--cizgi2); }
+.oyun img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #1a1f2d; }
+.oyun div { padding: 14px 16px 16px; }
+.oyun h3 { margin: 0; font-size: 17px; display: flex; align-items: center; gap: 8px; }
+.oyun h3 em { font-style: normal; font-size: 11px; font-weight: 750; color: var(--kick); border: 1px solid rgba(83,252,24,.35); padding: 1px 7px; border-radius: 20px; }
+.oyun p { margin: 6px 0 0; color: var(--soluk); font-size: 14px; line-height: 1.5; }
+
+.ozellikler { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.ozellik { background: var(--panel); border: 1px solid var(--cizgi); border-radius: 16px; padding: 22px; }
+.ozellik .ik { font-size: 26px; }
+.ozellik h3 { margin: 10px 0 6px; font-size: 17px; }
+.ozellik p { margin: 0; color: var(--yazi2); font-size: 14.5px; }
+.panel-foto { margin-top: 36px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
+.panel-foto img { border-radius: 16px; border: 1px solid var(--cizgi2); box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+.panel-foto div { display: grid; gap: 16px; }
+
+details { background: var(--panel); border: 1px solid var(--cizgi); border-radius: 14px; padding: 16px 20px; margin-bottom: 10px; }
+summary { cursor: pointer; font-weight: 750; font-size: 16px; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+summary::after { content: "+"; color: var(--vurgu); font-size: 20px; line-height: 1; }
+details[open] summary::after { content: "–"; }
+details p { color: var(--yazi2); margin: 12px 0 0; font-size: 15px; }
+.son { text-align: center; padding: 80px 0; background: linear-gradient(180deg, transparent, rgba(255,204,61,.05)); border-top: 1px solid var(--cizgi); }
+.son h2 { margin-bottom: 22px; }
+footer { border-top: 1px solid var(--cizgi); padding: 26px 0 40px; color: var(--soluk); font-size: 13.5px; }
+footer .kap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+@media (max-width: 900px) {
+  .hero .kap, .panel-foto { grid-template-columns: 1fr; }
+  .adimlar, .ozellikler { grid-template-columns: 1fr; }
+  .nav nav { display: none; }
+  .dil { margin-left: auto; }
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="kap">
+    <a class="logo" href="#"><img src="img/favicon.png" alt="">Chatpark</a>
+    <nav><a href="#nasil" data-t="nNasil">Nasıl çalışır</a><a href="#oyunlar" data-t="nOyunlar">Oyunlar</a><a href="#ozellikler" data-t="nOzellik">Özellikler</a><a href="#sss" data-t="nSss">SSS</a></nav>
+    <div class="dil"><button data-dil="tr" class="secili">TR</button><button data-dil="en">EN</button></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="kap">
+    <div>
+      <span class="rozet"><i></i><span data-t="rozet">Kick için ücretsiz</span></span>
+      <h1 data-t-html="baslik">Chat'in oynadığı<br>yayın <span>oyunları</span></h1>
+      <p class="alt" data-t="alt">İzleyicilerin chat'e komut yazarak oynadığı 14 oyun. Paraşütle atla, arenada savaş, boss'u hep birlikte yen. Kanal puanlarıyla ses çal, coin biriktir.</p>
+      <a class="indir" id="indir" href="https://github.com/tandeniza/chatpark-surumler/releases/latest">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
+        <span><span data-t="indir">Windows için indir</span><small id="surum">&nbsp;</small></span>
+      </a>
+      <p class="indir-not" data-t="indirNot">Windows 10 / 11 · Güncellemeler kendiliğinden yüklenir</p>
+    </div>
+    <div class="ekran"><video src="img/tanitim.webm" autoplay muted loop playsinline></video></div>
+  </div>
+</section>
+
+<section class="bolum" id="nasil">
+  <div class="kap">
+    <h2 data-t="nasilBaslik">Üç adımda yayında</h2>
+    <p class="ac" data-t="nasilAc">Sunucu kurmak, bot hesabı açmak ya da kod yazmak yok. Kurulum iki dakika sürer.</p>
+    <div class="adimlar">
+      <div class="adim"><b class="no">1</b><h3 data-t="a1b">İndir ve kur</h3><p data-t="a1">Kurulum dosyasını çalıştır. Chatpark açılınca kısa bir rehber seni adım adım götürür.</p></div>
+      <div class="adim"><b class="no">2</b><h3 data-t="a2b">Kick ile giriş yap</h3><p data-t="a2">Kick'in kendi giriş sayfasında izin ver; kanalın otomatik bağlanır, Chatpark botu chat'e sonuçları yazar.</p></div>
+      <div class="adim"><b class="no">3</b><h3 data-t="a3b">OBS'e ekle</h3><p data-t-html="a3">OBS'te bir Tarayıcı kaynağı ekle ve adres olarak <code>http://localhost:3939/overlay</code> yaz. Oyun değiştirsen de bu adres aynı kalır.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="bolum" id="oyunlar" style="background:linear-gradient(180deg,transparent,rgba(255,255,255,.015),transparent)">
+  <div class="kap">
+    <h2 data-t="oyunBaslik">14 oyun, hepsi chat'ten</h2>
+    <p class="ac" data-t="oyunAc">Aynı anda bir ana oyun çalışır; yan oyunlar (Düello, Tahmin, Çark, Piyango) onunla birlikte açık kalabilir. Her oyunun görünümü, komutları, sesleri ve chat mesajları panelden ayarlanır.</p>
+    <div class="oyunlar" id="oyunListe"></div>
+  </div>
+</section>
+
+<section class="bolum" id="ozellikler">
+  <div class="kap">
+    <h2 data-t="ozBaslik">Yayıncı için yapıldı</h2>
+    <p class="ac" data-t="ozAc">Oyunların yanında yayını kolaylaştıran her şey tek uygulamada.</p>
+    <div class="ozellikler" id="ozListe"></div>
+    <div class="panel-foto">
+      <img src="img/panel-kutuphane.webp" alt="Chatpark paneli" loading="lazy">
+      <div><img src="img/panel-puan.webp" alt="" loading="lazy"><img src="img/panel-oyun.webp" alt="" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="bolum" id="sss">
+  <div class="kap" style="max-width:820px">
+    <h2 data-t="sssBaslik">Sık sorulanlar</h2>
+    <p class="ac"></p>
+    <div id="sssListe"></div>
+  </div>
+</section>
+
+<section class="son">
+  <div class="kap">
+    <h2 data-t="sonBaslik">Bu akşamki yayında dene</h2>
+    <a class="indir" id="indir2" href="https://github.com/tandeniza/chatpark-surumler/releases/latest">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
+      <span data-t="indir">Windows için indir</span>
+    </a>
+  </div>
+</section>
+
+<footer><div class="kap"><span>© 2026 Chatpark</span><span data-t="altBilgi">Chatpark, Kick'in resmî bir ürünü değildir.</span></div></footer>
+
+<script>
+const OYUNLAR = [
+  ['atla', 'Atla', 'Drop', '!atla', '!drop', 'İzleyiciler paraşütle atlar; havuzun merkezine en yakın inen kazanır.', 'Viewers parachute down; whoever lands closest to the center of the pool wins.'],
+  ['arena', 'Arena', 'Arena', '!katil', '!join', 'Battle royale: karakterler birbirine çarpar, daralan alanda son kalan kazanır.', 'Battle royale: characters crash into each other; the last one standing wins.'],
+  ['bilgi', 'Bilgi Yarışması', 'Trivia', 'A / B / C / D', 'A / B / C / D', 'Ekranda soru çıkar, chat şıkkı yazar. Hızlı ve doğru cevap en çok puanı alır.', 'A question appears, chat types the answer. Fast, correct answers earn the most points.'],
+  ['kelime', 'Kelime Tahmini', 'Word Guess', '', '', 'Harfleri gizli kelimeyi ipucundan bul; harfler zamanla açılır.', 'Find the hidden word from the hint; letters are revealed over time.'],
+  ['balik', 'Balık Tutma', 'Fishing', '!balik', '!fish', 'Olta at, sıradan balıktan mitik canavarlara 30 tür yakala, kovanı doldur.', 'Cast your line and catch 30 kinds, from common fish to mythic monsters.'],
+  ['tabu', 'Tabu', 'Taboo', '', '', 'Sen yasaklı kelimeleri kullanmadan anlatırsın, chat tahmin eder.', 'You describe the word without the forbidden words, chat guesses.'],
+  ['bilye', 'Bilye Yarışı', 'Marble Race', '!bilye', '!marble', 'Bilyeler rampalardan, çivilerden yuvarlanır; bitişe ilk varan kazanır.', 'Marbles roll past ramps and pins; first to the finish line wins.'],
+  ['bomba', 'Bomba', 'Bomb', '!at', '!pass', 'Bomba elden ele geçer. Fitil ne zaman biter belli değil; elinde patlayan elenir.', 'The bomb passes from hand to hand. Nobody knows when the fuse ends.'],
+  ['boss', 'Boss Savaşı', 'Boss Battle', '!vur', '!hit', 'Chat hep birlikte vurarak dev canavarı yener; abonelikler süper vuruş sayılır.', 'Chat hits the giant monster together; subs count as super hits.'],
+  ['cizim', 'Çizim Tahmini', 'Draw & Guess', '', '', 'Çizim yavaş yavaş belirir ya da sen çizersin; chat ne olduğunu tahmin eder.', 'A drawing appears bit by bit, or you draw; chat guesses what it is.'],
+  ['duello', 'Düello', 'Duel', '!duello', '!duel', 'İzleyiciler coin bahsiyle birbirine meydan okur, kazanan potu alır.', 'Viewers challenge each other with a coin bet; the winner takes the pot.', 1],
+  ['tahmin', 'Tahmin', 'Prediction', '!tahmin', '!predict', '"Bu maçı kazanır mıyım?" Doğru seçeneği bilenler potu paylaşır.', '"Will I win this match?" Everyone who picks right shares the pot.', 1],
+  ['cark', 'Çark', 'Wheel', '!cark', '!wheel', 'Coin ya da kanal puanıyla ödül çarkı çevrilir; ödüller ekranda duyurulur.', 'Spin the prize wheel with coins or channel points.', 1],
+  ['piyango', 'Piyango', 'Lottery', '!bilet', '!ticket', 'Bilet al, pot büyüsün, çekilişte biri hepsini kazansın. Bir de kazı kazan.', 'Buy tickets, grow the pot, one winner takes it all. Plus scratch cards.', 1]
+];
+const OZELLIK = [
+  ['🔊', 'Kanal puanıyla ses panosu', 'Sound board with channel points', 'Kendi ses dosyalarını ekle; izleyici Kick kanal puanıyla aldığında ses çalar, ekranda adı ve simgesi görünür.', 'Add your own sounds; when a viewer buys one with Kick channel points it plays on stream with its name and icon.'],
+  ['💎', 'Kick ödülleri kendiliğinden', 'Kick rewards, automatic', 'Ödülleri Chatpark Kick\'te kendisi oluşturur. Oyun kapalıysa izleyicinin puanı otomatik iade edilir.', 'Chatpark creates the rewards on Kick itself. If a game is closed, the viewer\'s points are refunded.'],
+  ['🪙', 'Coin ekonomisi', 'Coin economy', 'İzleyiciler oynadıkça coin kazanır; düello, tahmin, çark ve piyangoda harcar.', 'Viewers earn coins by playing and spend them on duels, predictions, the wheel and the lottery.'],
+  ['🎉', 'Abone, takip ve raid', 'Subs, follows and raids', 'Ekranda kutlama, coin ödülü ve oyun içi tepki: altın paraşüt, altın zırh, süper vuruş.', 'On-screen celebration, coin rewards and in-game reactions: golden parachute, golden armor, super hits.'],
+  ['⌨️', 'Kısayollar ve Stream Deck', 'Hotkeys and Stream Deck', 'Oyun oynarken bile tuşla tur başlat; Stream Deck için hazır adresler.', 'Start rounds with a hotkey even while gaming; ready-made Stream Deck addresses.'],
+  ['🗓️', 'Otomatik program', 'Auto schedule', 'Seçtiğin oyunlar belirlediğin aralıkla sırayla yayına gelir.', 'Your chosen games rotate on stream at the interval you set.'],
+  ['🎵', 'Kendi seslerin ve müziğin', 'Your own sounds and music', 'Her oyunun efektlerini ve tur müziğini kendi dosyalarınla değiştir.', 'Replace any game\'s sound effects and round music with your own files.'],
+  ['🌍', 'Türkçe ve English', 'Turkish and English', 'Panel, ekran yazıları, chat mesajları ve soru havuzları iki dilde.', 'Panel, on-screen text, chat messages and question banks in both languages.'],
+  ['🔄', 'Kendiliğinden güncellenir', 'Updates itself', 'Yeni sürüm açılışta otomatik yüklenir; bozuk bir şey olursa hata raporu geliştiriciye gider.', 'New versions install automatically on launch; if something breaks, an error report reaches the developer.']
+];
+const SSS = [
+  ['Ücretsiz mi?', 'Is it free?', 'Evet, Chatpark ücretsiz.', 'Yes, Chatpark is free.'],
+  ['Bot chat\'e benim hesabımla mı yazar?', 'Does the bot post as me?', 'Hayır. Mesajlar Chatpark\'ın bot hesabıyla yazılır, senin adınla değil. İstersen botu tamamen susturabilirsin; oyunlar yine çalışır.', 'No. Messages are posted by the Chatpark bot account, not as you. You can mute the bot entirely and games still work.'],
+  ['Windows "bilgisayarınızı korudu" uyarısı veriyor', 'Windows says it "protected your PC"', 'Yeni uygulamalarda SmartScreen bu uyarıyı gösterebilir. "Ek bilgi" yazısına, sonra "Yine de çalıştır" butonuna bas.', 'SmartScreen may show this for new apps. Click "More info", then "Run anyway".'],
+  ['Oyun sesleri yayında duyulmuyor', 'Game sounds aren\'t heard on stream', 'OBS\'teki tarayıcı kaynağının özelliklerinde "Sesi OBS üzerinden kontrol et" kutusunu işaretle.', 'In the OBS browser source properties, tick "Control audio via OBS".'],
+  ['Kanal puanı ödülleri görünmüyor', 'Channel point rewards don\'t show up', 'Chatpark\'ta Ayarlar\'dan çıkış yapıp tekrar Kick ile giriş yap; giriş sırasında kanal puanı iznini ver. Sonra Kanal puanları sayfasında "Kick\'e eşitle"ye bas.', 'Log out in Chatpark Settings and log in with Kick again, allowing the channel points permission. Then press "Sync to Kick" on the Channel points page.'],
+  ['Mac ya da Linux\'ta çalışır mı?', 'Does it work on Mac or Linux?', 'Şimdilik sadece Windows 10 ve 11.', 'Windows 10 and 11 only for now.']
+];
+const METIN = {
+  tr: {},
+  en: {
+    nNasil: 'How it works', nOyunlar: 'Games', nOzellik: 'Features', nSss: 'FAQ', rozet: 'Free for Kick',
+    baslik: 'Stream games<br>your chat <span>plays</span>', alt: 'Fourteen games viewers play by typing commands in chat. Parachute down, battle in the arena, defeat the boss together. Play sounds with channel points, collect coins.',
+    indir: 'Download for Windows', indirNot: 'Windows 10 / 11 · Updates install automatically',
+    nasilBaslik: 'Live in three steps', nasilAc: 'No servers, no bot account, no code. Setup takes two minutes.',
+    a1b: 'Download and install', a1: 'Run the installer. When Chatpark opens, a short guide walks you through it.',
+    a2b: 'Log in with Kick', a2: 'Allow access on Kick\'s own login page; your channel connects automatically and the Chatpark bot posts results to chat.',
+    a3b: 'Add to OBS', a3: 'Add a Browser source in OBS with the URL <code>http://localhost:3939/overlay</code>. It stays the same when you switch games.',
+    oyunBaslik: '14 games, all from chat', oyunAc: 'One main game runs at a time; side games (Duel, Prediction, Wheel, Lottery) can stay open alongside it. Every game\'s look, commands, sounds and chat messages are set in the panel.',
+    ozBaslik: 'Made for streamers', ozAc: 'Everything that makes streaming easier, in one app next to the games.',
+    sssBaslik: 'FAQ', sonBaslik: 'Try it on tonight\'s stream', altBilgi: 'Chatpark is not an official Kick product.'
+  }
+};
+let dil = (localStorage.getItem('dil') || (navigator.language || 'tr')).startsWith('tr') ? 'tr' : 'en';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function ciz() {
+  const en = dil === 'en';
+  document.documentElement.lang = dil;
+  document.querySelectorAll('[data-t],[data-t-html]').forEach(e => {
+    const k = e.dataset.t || e.dataset.tHtml;
+    if (!e.dataset.orijinal) e.dataset.orijinal = e.dataset.t ? e.textContent : e.innerHTML;
+    const v = en ? METIN.en[k] : null;
+    if (e.dataset.t) e.textContent = v || e.dataset.orijinal; else e.innerHTML = v || e.dataset.orijinal;
+  });
+  document.querySelectorAll('.dil button').forEach(b => b.classList.toggle('secili', b.dataset.dil === dil));
+  document.getElementById('oyunListe').innerHTML = OYUNLAR.map(o => `<article class="oyun"><img src="img/${o[0]}.webp" alt="${esc(en ? o[2] : o[1])}" loading="lazy"><div>
+    <h3>${esc(en ? o[2] : o[1])}${o[7] ? `<em>${en ? 'side game' : 'yan oyun'}</em>` : ''}</h3><p>${esc(en ? o[6] : o[5])}${(en ? o[4] : o[3]) ? ` <code>${esc(en ? o[4] : o[3])}</code>` : ''}</p></div></article>`).join('');
+  document.getElementById('ozListe').innerHTML = OZELLIK.map(o => `<div class="ozellik"><div class="ik">${o[0]}</div><h3>${esc(en ? o[2] : o[1])}</h3><p>${esc(en ? o[4] : o[3])}</p></div>`).join('');
+  document.getElementById('sssListe').innerHTML = SSS.map(o => `<details><summary>${esc(en ? o[1] : o[0])}</summary><p>${esc(en ? o[3] : o[2])}</p></details>`).join('');
+  document.title = en ? 'Chatpark · Chat games for Kick' : 'Chatpark · Kick için chat oyunları';
+  surumYaz();
+}
+document.querySelector('.dil').onclick = e => { const b = e.target.closest('[data-dil]'); if (b) { dil = b.dataset.dil; localStorage.setItem('dil', dil); ciz(); } };
+
+// son sürümün kurulum dosyasına doğrudan bağlan
+let surum = null;
+function surumYaz() {
+  if (!surum) return;
+  const mb = (surum.boyut / 1048576).toFixed(0);
+  document.getElementById('surum').textContent = `${dil === 'en' ? 'Version' : 'Sürüm'} ${surum.ad} · ${mb} MB`;
+}
+fetch('https://api.github.com/repos/tandeniza/chatpark-surumler/releases/latest').then(r => r.json()).then(j => {
+  const a = (j.assets || []).find(x => /\.exe$/i.test(x.name)); if (!a) return;
+  surum = { ad: String(j.tag_name || '').replace(/^v/, ''), boyut: a.size };
+  ['indir', 'indir2'].forEach(id => document.getElementById(id).href = a.browser_download_url);
+  surumYaz();
+}).catch(() => {});
+ciz();
+</script>
+</body>
+</html>
